@@ -1,3 +1,4 @@
+import { router } from 'expo-router';
 import React from 'react';
 import { Image, Pressable } from 'react-native';
 
@@ -12,6 +13,10 @@ const MoviePoster = ({ id, poster, smallPoster = false, className }: Props) => {
     return (
         <Pressable
             className='active:opacity-90 px-2'
+            onPress={() => router.push({
+                pathname: '/movie/[id]',
+                params: {id: id}
+            })}
         >
             <Image
                 source={{ uri: poster }}

@@ -1,3 +1,4 @@
+import { OriginalLanguage } from './moviedb-response';
 
 
 export interface Movie {
@@ -8,4 +9,12 @@ export interface Movie {
     rating: number;
     poster: string;
     backdrop: string;
+}
+
+export interface CompleteMovie extends Movie {
+    genres: string[];
+    duration: number;
+    badget: number;
+    originalTitle: string;
+    productionCompanies: string[];
 }

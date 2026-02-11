@@ -27,15 +27,14 @@ const HomeScreen = () => {
                 <MainSlideshow movies={nowPlayingQuery.data ?? []} />
 
                 {/* Popular */}
-                <MovieHorizontalList title='Populares' movies={popularQuery.data ?? []} className='mb-5' />
+                <MovieHorizontalList title='Populares' movies={popularQuery.data?.pages.flat() ?? []}  loadNextPage={popularQuery.fetchNextPage} className='mb-5' />
 
                 {/* Top Rated */}
-                <MovieHorizontalList title='Mejor Calificadas' movies={topRatedQuery.data ?? []} className='mb-5' />
+                <MovieHorizontalList title='Mejor Calificadas' movies={topRatedQuery.data?.pages.flat() ?? []} className='mb-5' loadNextPage={ topRatedQuery.fetchNextPage }/>
 
                 {/* upcoming */}
-                <MovieHorizontalList title='Próximamente' movies={upcomingQuery.data ?? []} className='mb-5' />
+                <MovieHorizontalList title='Próximamente' movies={upcomingQuery.data?.pages.flat() ?? []} className='mb-5' loadNextPage={upcomingQuery.fetchNextPage} />
 
-                <MovieHorizontalList movies={upcomingQuery.data ?? []} className='mb-5' />
             </View>
         </ScrollView>
     )

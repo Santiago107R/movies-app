@@ -2,7 +2,7 @@ import { nowPlayingAction } from "@/core/actions/movies/now-playing.action"
 import { popularAction } from "@/core/actions/movies/popular.action"
 import { topRatedAction } from "@/core/actions/movies/top-rated.action"
 import { upcomingAction } from "@/core/actions/movies/upcoming.action"
-import { useQuery } from "@tanstack/react-query"
+import { useInfiniteQuery, useQuery } from "@tanstack/react-query"
 
 export const useMovies = () => {
 
@@ -13,22 +13,36 @@ export const useMovies = () => {
         staleTime: 1000 * 60 * 60 * 24 // 24 hs
     })
 
-    const popularQuery = useQuery({
+    const popularQuery = useInfiniteQuery({
+        initialPageParam: 1,
         queryKey: ['movies', 'popular'],
-        queryFn: popularAction,
-        staleTime: 1000 * 60 * 60 * 24
+        queryFn: ({ pageParam }) => {
+            return popularAction({page: pageParam})
+        },
+        staleTime: 1000 * 60 * 60 * 24,
+        getNextPageParam: (_, pages) => pages.length + 1
     })
 
-    const topRatedQuery = useQuery({
+    const topRatedQuery = useInfiniteQuery({
+        initialPageParam: 1,
         queryKey: ['movies', 'topRated'],
-        queryFn: topRatedAction,
-        staleTime: 1000 * 60 * 60 * 24
+        queryFn: ({ pageParam }) => {
+
+            return topRatedAction({ page: pageParam })
+        },
+        staleTime: 1000 * 60 * 60 * 24,
+        getNextPageParam: (_, pages) => pages.length + 1 
     })
 
-    const upcomingQuery = useQuery({
+    const upcomingQuery = useInfiniteQuery({
+        initialPageParam: 1,
         queryKey: ['movies', 'upcoming'],
-        queryFn: upcomingAction,
-        staleTime: 1000 * 60 * 60 * 24
+        queryFn: ({pageParam}) => {
+
+            return upcomingAction({page: pageParam})
+        },
+        staleTime: 1000 * 60 * 60 * 24,
+        getNextPageParam: (_, pages) => pages.length + 1
     })
 
 
